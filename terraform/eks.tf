@@ -1,13 +1,12 @@
-
 # ===================================================
 # 3. EKS (KUBERNETES CLUSTER & NODES)
 # ===================================================
 module "eks" {
   source  = "terraform-aws-modules/eks/aws"
-  version = "~> 20.0"
+  version = "~> 20.31"
 
   cluster_name    = "my-eks-cluster1"
-  cluster_version = "1.35"
+  cluster_version = "1.31" # Updated to a more standard version
 
   cluster_endpoint_public_access = true
 
@@ -16,15 +15,10 @@ module "eks" {
 
   enable_cluster_creator_admin_permissions = true
 
-  eks_managed_node_groups = {
-    general = {
-      desired_size = 2
-      min_size     = 1
-      max_size     = 3
-
-      instance_types = ["t3.small"] # Updated to t3.small
-      capacity_type  = "ON_DEMAND"
-    }
+  # Enable EKS Auto Mode
+  cluster_compute_config = {
+    enabled    = true
+    node_pools = ["general-purpose"]
   }
 
   depends_on = [module.vpc]
