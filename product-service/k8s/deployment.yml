@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: product-service
+  namespace: ecommerce
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: product-service
+  template:
+    metadata:
+      labels:
+        app: product-service
+    spec:
+      containers:
+      - name: product-service
+        image: 276971052169.dkr.ecr.us-west-2.amazonaws.com/product-service:latest  # Replace with your ECR URL
+        ports:
+        - containerPort: 5000
+        resources:                # Optional but recommended
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+          requests:
+            cpu: "250m"
+            memory: "256Mi"
+        env:                       # Optional environment variables
+        - name: ENV
+          value: "production"
