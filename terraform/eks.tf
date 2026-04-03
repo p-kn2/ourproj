@@ -6,7 +6,7 @@ module "eks" {
   version = "~> 20.31"
 
   cluster_name    = "my-eks-cluster1"
-  cluster_version = "1.31" # Updated to a more standard version
+  cluster_version = "1.35" # Updated to a more standard version
 
   cluster_endpoint_public_access = true
 
